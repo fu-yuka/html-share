@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>パスワードが必要です</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#1d2330;--muted:#667085;--line:#e2e5eb;--accent:#2563eb;--danger:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#111318;--card:#1a1d24;--text:#e6e8ee;--muted:#9aa3b2;--line:#2c313c;--accent:#4f8cff;--danger:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);padding:16px;
+  font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+body.wait main{visibility:hidden}
+main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 26px;width:100%;max-width:380px}
+h1{font-size:1.1rem;margin:0 0 6px}
+p{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
+input[type=password]:focus{outline:2px solid var(--accent);outline-offset:1px}
+label{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:.85rem;color:var(--muted)}
+button{width:100%;padding:11px;border:0;border-radius:9px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}
+#err{color:var(--danger);font-size:.88rem;margin:12px 0 0;min-height:1.3em}
+</style>
+</head>
+<body class="wait">
+<main>
+<h1>🔒 パスワードが必要です</h1>
+<p>このページを見るには、お知らせしたパスワードを入力してください。</p>
+<form id="f">
+<input type="password" id="pw" autocomplete="current-password" aria-label="パスワード" required>
+<label><input type="checkbox" id="rm" checked> このブラウザで記憶する</label>
+<button id="btn" type="submit">開く</button>
+<p id="err" role="alert"></p>
+</form>
+</main>
+<script id="payload" type="application/json">{"v":1,"it":600000,"s":"OqWF8GOV/jl9IhZqxUP8vQ==","i":"gyk7Lw4SRIPYsUdB","c":"PdxkGXupwy2PodL/BFN8r/m08+V5C1PkRPqAd7/fxgOHzrGcH7LqsJuYkD3Ufim4ZK89cRCQffV42Bh/ij+PQ7fRm384qNXTU9qtAtR5mMmmz9C4yMiMNAunjwk/P0RkFQJ28RUj2qAvLnA3epm3pDfWb0lQ5+a3qYAV+snNjDIlMfFY3SqRV0N6P8sj1X9Sq3n1KJxlkgOD3wSiJ+5ToPoUQXHQAaPwbcm1TdIOdJZPFfOQNlzskSKvSZZimJx3pvuOpHl60fRY1DP0rzHg6dm/Zcch2WR231f96MdZFkV2MpGxqUTtHm7vlLP5ri12xchwFpTn+NZI21fkd2+g9S0Th0zXkiPMSTeh1JP8c7KAB4SP6dO+h1Od6ResQD7NFdyC/Pk9oJW65S9XLGTba3GZiVUP67py2zrMunQ8Pdz/0BxMoQmqULMBFPiGtnh+cYDSduWDh6HveB4NKFvKXNFBehU9eAKbsTyD2EabVoZsHnhXwUbdKBZj9q6nohuhPu24hYPv5AzDfNk7xZxuBMnHQjrKDMzSS4GEPiu1Dh06j0OHrsRQDOnTVUJMUo7bvCz32c6E0FwV1Cs23nXObWtccHZYghpagvzAXySwfx/o+cpaGW3SwWXqqF481fczeF9uRRT38xjsEX6y3E54PdzCpCvJq/511gwINP1hekzM5/ORtAUJY1OmfGqDDMwrq7yTXNaNqNASK3S7iJLHviA1+sM7fu+KNxbWDOWjXNgAoYVCp3PCpDdOatg8UMvq7Hgm95V2mt5BKohOuJjP4tzUP1F5k5NSShvpKdBjmzyq1e3cuExi+GGsI3wWUVRvKE9Lft0P8eqQCla22KgMruqAiYSztQWi8IB6iJNrUawkzyKEe/7LjaRJVLb3qOKA38O1WO/R9f9HAhaTvCZtW28R8as502hVtkG1nGWP6VBTVnZSlbid+V9actuBMHTM6WCml8qbfFWuTbpdJSTwOw2lWCIdD/WbgZb0B2hawq3iv7WSxY/o3bKZpyjaKVowWQkDDMm5aLRugsfCERuvNehLYzamB5oN9VFUJrjzoemsHR8ThGxaDPILPzjsLgtBymIArTAB46CkhD0RExThMksYURwfc8Kb2qON4lwSlZBvIyxio5gdf4cNL8QGG0gg/c8Y7rPTH+yqBXs14qvbFeqJuIDO9METLV1zzvfXLZoA9UHsNey6zrcbzt0v4JPL0HnXqYxzQx7X5pEJ0c61jjkv9Hw7QoFiCxX5+xMCULDYYNveKS10cPi/q+FLN/ea7NJ4TINPlYJ20TTTL8IxsWttBYyu1yl7I0mqMGKnMA7Ys/D9EsYOOQMmvgrk9I78ho39b7768dGDEqwG079Eysdt9uzMjBvjiYs+snl/Wm82RXUeISh0THHTgNZ+tmX4ZXO5kMpzMgkgsHbE0df6wkGR7HFcqxEwhHxblbME6Y6SuSp6yxtIAJej7Awc2n98wnW6DrtQsj62fOjd60MxDEsEazr3euSJdsILO+86p/3pi9zZrKoykUZa5Vz8mw2e/kgbTgUiXVYBkUo839OZfiWwlemOT+t4Z+ydNs86Ml9Qw8U6KUvfc5c2E5nOfVaNSgSBkLrNBUHsY7sTCs4ATCi2RJB9fetVAFdeXDGol57z1q8/hg14c8hnRYR28gUbyS9TH2HUlCKYC7CfnlE6dJowaqC+UYnvGRDcgI8SwQYHalZwtH9oS7WtLNTAsWFnTNEi1pHyaqyKE7rNQa1CdqYTuSHya8l7obxCk2qYdilPAAX6a6k7fNtbZ1XmC410zBF4XrkpAXchLFm2RoqTFmkEBEw9M3OFAGHc6yQuDe3sOrgwySBDp89Mb2I9RqVDB35OJWjso5tirQ7PU1qDB5+Xh008T5gBHWvkmRo2Y12LIHyOzqLTlqGx1PBNKJJE4e0R57rUe0ElKfD8o8IY1RvWgcBWP4Tb3ZoQuoB+AqgiKelFxtwYnLvyL71C8J5O/4lfIKheBw+f/Vinbhzdl9VCxdnUjBOvXsN+buTxzhrb9MBSu4eUmOSAOOMUPH8huwiMFL9Aprd2Paep3y+CdjX0JyiHDyu+1/qtW66wz7uat8UwhpgH0SBZwQc/Usn2ksc/2GQlYMi7gSlk2gBpmsQwaN2tTqHsMl0+OOR94INAM1F3vRIkzsVKANrWNOQk6nLnoSKeFFgdmoeNOWfLiX6IVxoGb2NWhb2+YqdBqDTyRKvBUx2Nnrdg6nQqWX9dNTq0pGModUX5cSZiV8YlPWEpy3gvAxvCJpJTo/RKMEkxkwqYLSw9YYkfhahs6jHa8AUJnLyECuKK9mTKOaGD2VFpi8oTwYGLdz4/wHEvljsai0GKB59/HR4nmes5qrWAD0cqjxFFkdvqhHZagsrMua3cHUp7K4mDpKanXby2BrOCVh47RyHRltONaA3EA4XsZXvC1sf/aDdhEvlSE3pej+5R2awWokuxVmfqhorYgo3SZJPak8m2ugqaMs98JBtURXsrJvMYKLuU45XcYyfHi1L5mPApZ6J5DKNsA2DulwxaSbtBYCvEumoNtTRlYaD21v+wPGMx2UNxwzupFJg9IN0nyoJsYlSgmJfPjnLp6BffxoeQKNpwl3w4NAnpvf/B8xUdaKJ/dWLkEUdLEZNu8uN+KmVR+/rCfccsPkOp/Crl7HJWuu4SStUWThR8CY3tKAaSZDlz3t/ptBDJnsxuq9dgeGXFDDyYTuHuGoeXi8jHpYKpMUn3Dudc+gJv41OnQq97/khQ2iTHEe0dCoz6Hc9l5o4DCuMPMydHh5m3aVbqA/7uK8SC2UJq6KIeQpuI0KrQKAkLdDD42C/ErP/jwuJlaS3XQQxUUz9+h2PfejETRaUJPAxiZNdpLTO0u1vrjZo6BMMTfRhI0StnO7SxK0PQ3SM50Eq2xPPW6d4kN0RkgsY6i87PYraBBOSlJyiGbbuUTVkRdO3H/EnIUtv99i+rqh+IBPGZJ/TsL6PIhjFGJ9idWdpf1je4zHEL/AWcHfIA+demX3uV3/yIxJuHQpMJ8K0dZhXbTd38ui2kdpyOJuEv2yNfqgDjQM8Crm24irxXV1EsG3t8ot2RYwlPx8JGjJHNdSacE6gAPW86AtfLnI4RgO4iS1lk8XL6NqmR9B8GFGPHwfEVLEPVGfrIytL80KYOMlm054oAhupvHf/qX+wEJuAmiLERKzpGrCxTDwh3DatIaH4i8pFrFCPuneD8o1MTxDZcQbK+ep6f87yZYdH7TpYuuERxqC6lifY3VeNdgr+gj1/dpWdkBQ98RMaKb4JdF1PsC1kHQ7QLCP9l3JKDPmyarV4Jj4Hkcn+ZgwLRIHVfB+eiNeZve8pLq3Dna1UyneC9fe3coMC1ATJpoRUKVlV3ncUwrPFdR43RTxEHw1huPMr40KqJmnl33AtnwlHYdTL8k11fQd2w7P2pLWXUQFpZVetv+xDLS05C93f0COgMSmAzQdQE3sU3fGiQXoZtEOGOMFgdKdPxuSK/fWTGm/QTPEqy/NtCi6SPPQBLgpdgw4DLmQx1DLT0xYuBIIgkUyj6bEXom/0uBM0m15iXilIaTCp+N8v2NYksURbq0uLK+oSoUluWB48I1cw/IWbN56cxy8yjZ1fviHRSnPxgw4xa2yIHxSc7DbHzVVinJxL+MAEowMIB5vFyFiG0+MBOzAkABzeBT4vnb4thaWYoDcW97hLEde1dsqxQyp555idxO2aryltJy4QTdctrhNfxXr4ZdWtcfiUo7oy+fS7QKJhPezFs76bIEvTAOtkl6+LpXLZA0xEvupjd/Mh6Um6kbkuUflBrmjSqGNjfRFqYJT4duGtXcJTdOQHlHsBBCCFm8qqEX65y5kG8qOeNxBrufWMyZcxZEvl+qGcVRsKRurmH+PiuxjD68KC6KE5Dxu4GjEepN5EMAmB6lY85Un6nIXQK/yTJjDSCTTZxAJgr3xI1tZdyDM0rq9NkoTlWLHyYOuF+KGEv5NEo301wSiAea2Y9MmungjBZbp9sMIFqViw9FOYhA+KNC7kSEPj6JoxB/wfxkzx9g3wooLWeQwq+GN4OnvwnBe+WI839MBNfV3KYsNQj846kFRk8PzJnBM6Xsdi7zPu2oZKkI56yfcZGwYlskUs8U6AE6XXxez7uucFLf7IETi4/V31o3zXJi8NVVxanewXa1oiE0gCkazhG4M6Akz91ucdHJSjwpEtORyM+fSJFhI1c4KnpkxCEPltAB94zFdED53yZLoOCt08ZDajZA9ZcKb9glbtlIFyIU6x+VxqE73QnTdrA3gn3ZIiFXOR64bgc0hFHRVon9fY0w5NlA+HNgBkoGMYrRi5igewtfC2PaimpHxFJKBJZMKYUhNkYBiprP2lg+sQquzSWfhjL7PUAkf0WBiuY5MBPEGb4PmaBwmgdJjdoz0XhTiYwcE734z/U92JS6d6zSMaUu4+YjJI3EakQ7P665cPQgaIS9uRJpz++AJnuuJqyS5GNYMU4Rli9dn1xbW8SzyDK/KHxUh+pqarUAQ1c8NX/BUNRBxVkbliM1eZ7UOWGOIiwgnSDs2ltfsv2ID/42rJTHJg6W4EyWk3JXnOKYz9675o/otOLj+906YqAYexrrGaQ"}</script>
+<script>(function viewerMain(){
+  var P = JSON.parse(document.getElementById('payload').textContent);
+  var KEY = 'html-share-pw:' + location.pathname.split('/').slice(0, -2).join('/');
+  var form = document.getElementById('f'), pw = document.getElementById('pw'), rm = document.getElementById('rm');
+  var err = document.getElementById('err'), btn = document.getElementById('btn');
+  function bytes(s){ var x = atob(s), u = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) u[i] = x.charCodeAt(i); return u; }
+  async function decrypt(pass){
+    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt: bytes(P.s), iterations: P.it, hash:'SHA-256' }, km, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+    var pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: bytes(P.i) }, key, bytes(P.c));
+    return new TextDecoder().decode(pt);
+  }
+  function show(html){ document.open(); document.write(html); document.close(); }
+  function ready(){ document.body.className = ''; pw.focus(); }
+  if (!window.crypto || !crypto.subtle) {
+    ready(); err.textContent = 'このブラウザでは表示できません。最新のブラウザで開いてください。'; btn.disabled = true; return;
+  }
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved) { decrypt(saved).then(show, ready); } else { ready(); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); if (!pw.value) return;
+    btn.disabled = true; btn.textContent = '確認中…'; err.textContent = '';
+    decrypt(pw.value).then(function(html){
+      try { if (rm.checked) localStorage.setItem(KEY, pw.value); } catch (e) {}
+      show(html);
+    }, function(){
+      btn.disabled = false; btn.textContent = '開く'; err.textContent = 'パスワードが違います。'; pw.select();
+    });
+  });
+})();</script>
+</body>
+</html>
